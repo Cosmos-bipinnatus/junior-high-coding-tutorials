@@ -1,0 +1,205 @@
+{
+  "libraries": [
+    {
+      "id": "system_control",
+      "name": "系統控制",
+      "description": "控制遊戲暫停、繼續與停止程式執行",
+      "items": [
+        {
+          "id": "pause_game",
+          "name": "暫停遊戲",
+          "kind": "action",
+          "description": "暫停遊戲畫面與角色、障礙物移動",
+          "params": []
+        },
+        {
+          "id": "resume_game",
+          "name": "繼續遊戲",
+          "kind": "action",
+          "description": "從暫停狀態恢復遊戲進行",
+          "params": []
+        },
+        {
+          "id": "stop_program",
+          "name": "停止程式",
+          "kind": "action",
+          "description": "結束目前執行的程式並顯示結算結果",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "math_library",
+      "name": "數學函式庫",
+      "description": "提供條件判斷、變數比較與變數數值調整功能",
+      "items": [
+        {
+          "id": "if_else",
+          "name": "如果 / 否則",
+          "kind": "control",
+          "description": "依條件是否成立，決定要執行哪一組動作",
+          "params": []
+        },
+        {
+          "id": "compare_variable",
+          "name": "變數比較 (=, >, <)",
+          "kind": "condition",
+          "description": "比較變數與指定數值或布林值是否符合條件",
+          "params": [
+            {
+              "name": "variable",
+              "label": "變數名稱",
+              "type": "variable",
+              "default": ""
+            },
+            {
+              "name": "operator",
+              "label": "比較符號",
+              "type": "select",
+              "options": ["=", ">", "<"],
+              "default": "="
+            },
+            {
+              "name": "value",
+              "label": "比較值",
+              "type": "value",
+              "default": 0
+            }
+          ]
+        },
+        {
+          "id": "set_variable",
+          "name": "設定變數",
+          "kind": "action",
+          "description": "將指定變數設為新的數值或布林值",
+          "params": [
+            {
+              "name": "variable",
+              "label": "變數名稱",
+              "type": "variable",
+              "default": ""
+            },
+            {
+              "name": "value",
+              "label": "設定值",
+              "type": "value",
+              "default": 0
+            }
+          ]
+        },
+        {
+          "id": "change_variable",
+          "name": "增減變數",
+          "kind": "action",
+          "description": "將指定數值變數增加或減少固定數量",
+          "params": [
+            {
+              "name": "variable",
+              "label": "變數名稱",
+              "type": "variable",
+              "default": ""
+            },
+            {
+              "name": "delta",
+              "label": "增減量",
+              "type": "number",
+              "default": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_detection",
+      "name": "按鍵偵測",
+      "description": "偵測玩家是否按下指定鍵盤按鍵",
+      "items": [
+        {
+          "id": "key_pressed",
+          "name": "按下按鍵",
+          "kind": "condition",
+          "description": "判斷玩家是否按下指定的按鍵",
+          "params": [
+            {
+              "name": "key",
+              "label": "按鍵",
+              "type": "select",
+              "options": ["Space", "P", "Left", "Right", "Up", "Down"],
+              "default": "Space"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character_actions",
+      "name": "角色動作",
+      "description": "控制主角在舞台上的跳躍、重力與左右移動",
+      "items": [
+        {
+          "id": "jump",
+          "name": "角色跳躍",
+          "kind": "action",
+          "description": "讓角色依據跳躍高度向上跳起",
+          "params": []
+        },
+        {
+          "id": "apply_gravity",
+          "name": "套用重力",
+          "kind": "action",
+          "description": "讓空中的角色受到重力影響自然下落",
+          "params": []
+        },
+        {
+          "id": "move_left",
+          "name": "向左移動",
+          "kind": "action",
+          "description": "讓角色依據移動步距向左移動",
+          "params": []
+        },
+        {
+          "id": "move_right",
+          "name": "向右移動",
+          "kind": "action",
+          "description": "讓角色依據移動步距向右移動",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "obstacle_system",
+      "name": "障礙物系統",
+      "description": "管理障礙物的生成、移動與碰撞偵測",
+      "items": [
+        {
+          "id": "spawn_and_move_obstacles",
+          "name": "生成與移動障礙物",
+          "kind": "action",
+          "description": "定時在舞台右側生成障礙物並向左移動",
+          "params": []
+        },
+        {
+          "id": "hit_obstacle",
+          "name": "角色碰到障礙物",
+          "kind": "condition",
+          "description": "判斷角色目前是否與任何障礙物發生碰撞",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "score_timer",
+      "name": "計分計時",
+      "description": "計算並更新遊戲分數與存活時間",
+      "items": [
+        {
+          "id": "update_score_and_timer",
+          "name": "更新計分與計時",
+          "kind": "action",
+          "description": "持續更新目前的分數與存活秒數",
+          "params": []
+        }
+      ]
+    }
+  ]
+}

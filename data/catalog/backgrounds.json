@@ -1,0 +1,28 @@
+{
+  "backgrounds": [
+    {
+      "id": "sky_track",
+      "name": "晴空跑道",
+      "color": "#E0F2FE",
+      "ground_color": "#64748B",
+      "time_scale": 1.0,
+      "image_path": ""
+    },
+    {
+      "id": "sunset_dune",
+      "name": "黃昏沙丘",
+      "color": "#FEF3C7",
+      "ground_color": "#B45309",
+      "time_scale": 1.0,
+      "image_path": ""
+    },
+    {
+      "id": "night_neon",
+      "name": "夜間霓虹",
+      "color": "#0F172A",
+      "ground_color": "#334155",
+      "time_scale": 1.2,
+      "image_path": ""
+    }
+  ]
+}

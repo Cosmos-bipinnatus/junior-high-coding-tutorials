@@ -1,0 +1,249 @@
+{
+  "id": "parkour_preset",
+  "name": "經典跑酷遊戲",
+  "description": "按下空白鍵跳躍閃避障礙物，按下 P 鍵可切換暫停與繼續遊戲，血量歸零時自動停止程式。",
+  "libraries": [
+    "system_control",
+    "math_library",
+    "key_detection",
+    "character_actions",
+    "obstacle_system",
+    "score_timer"
+  ],
+  "background": {
+    "id": "sky_track",
+    "name": "晴空跑道",
+    "color": "#E0F2FE",
+    "ground_color": "#64748B",
+    "time_scale": 1.0,
+    "image_path": ""
+  },
+  "entities": [
+    {
+      "id": "player_a",
+      "name": "角色A",
+      "role": "player",
+      "shape": "circle",
+      "color": "#3B82F6",
+      "width": 44,
+      "height": 44,
+      "x": 120,
+      "y": 320,
+      "image_path": ""
+    },
+    {
+      "id": "obstacle_default",
+      "name": "障礙物",
+      "role": "obstacle",
+      "shape": "triangle",
+      "color": "#EF4444",
+      "width": 36,
+      "height": 42,
+      "x": 760,
+      "y": 322,
+      "image_path": ""
+    }
+  ],
+  "variables": [
+    {
+      "name": "移動步距",
+      "type": "number",
+      "value": 5,
+      "checked": true
+    },
+    {
+      "name": "跳躍高度",
+      "type": "number",
+      "value": 15,
+      "checked": true
+    },
+    {
+      "name": "血量",
+      "type": "number",
+      "value": 3,
+      "checked": true
+    },
+    {
+      "name": "是否執行中",
+      "type": "boolean",
+      "value": true,
+      "checked": true
+    },
+    {
+      "name": "分數",
+      "type": "number",
+      "value": 0,
+      "checked": true
+    },
+    {
+      "name": "存活時間",
+      "type": "number",
+      "value": 0,
+      "checked": true
+    }
+  ],
+  "loop_blocks": [
+    {
+      "id": "blk_pause_toggle",
+      "library_id": "math_library",
+      "action_id": "if_else",
+      "kind": "control",
+      "condition": {
+        "library_id": "key_detection",
+        "action_id": "key_pressed",
+        "params": {
+          "key": "P"
+        }
+      },
+      "then_blocks": [
+        {
+          "id": "blk_check_running",
+          "library_id": "math_library",
+          "action_id": "if_else",
+          "kind": "control",
+          "condition": {
+            "library_id": "math_library",
+            "action_id": "compare_variable",
+            "params": {
+              "variable": "是否執行中",
+              "operator": "=",
+              "value": true
+            }
+          },
+          "then_blocks": [
+            {
+              "id": "blk_set_not_running",
+              "library_id": "math_library",
+              "action_id": "set_variable",
+              "kind": "action",
+              "params": {
+                "variable": "是否執行中",
+                "value": false
+              }
+            },
+            {
+              "id": "blk_pause_game",
+              "library_id": "system_control",
+              "action_id": "pause_game",
+              "kind": "action",
+              "params": {}
+            }
+          ],
+          "else_blocks": [
+            {
+              "id": "blk_set_running",
+              "library_id": "math_library",
+              "action_id": "set_variable",
+              "kind": "action",
+              "params": {
+                "variable": "是否執行中",
+                "value": true
+              }
+            },
+            {
+              "id": "blk_resume_game",
+              "library_id": "system_control",
+              "action_id": "resume_game",
+              "kind": "action",
+              "params": {}
+            }
+          ]
+        }
+      ],
+      "else_blocks": []
+    },
+    {
+      "id": "blk_jump_if_space",
+      "library_id": "math_library",
+      "action_id": "if_else",
+      "kind": "control",
+      "condition": {
+        "library_id": "key_detection",
+        "action_id": "key_pressed",
+        "params": {
+          "key": "Space"
+        }
+      },
+      "then_blocks": [
+        {
+          "id": "blk_jump",
+          "library_id": "character_actions",
+          "action_id": "jump",
+          "kind": "action",
+          "params": {}
+        }
+      ],
+      "else_blocks": []
+    },
+    {
+      "id": "blk_gravity",
+      "library_id": "character_actions",
+      "action_id": "apply_gravity",
+      "kind": "action",
+      "params": {}
+    },
+    {
+      "id": "blk_obstacles",
+      "library_id": "obstacle_system",
+      "action_id": "spawn_and_move_obstacles",
+      "kind": "action",
+      "params": {}
+    },
+    {
+      "id": "blk_hit_check",
+      "library_id": "math_library",
+      "action_id": "if_else",
+      "kind": "control",
+      "condition": {
+        "library_id": "obstacle_system",
+        "action_id": "hit_obstacle",
+        "params": {}
+      },
+      "then_blocks": [
+        {
+          "id": "blk_hp_minus",
+          "library_id": "math_library",
+          "action_id": "change_variable",
+          "kind": "action",
+          "params": {
+            "variable": "血量",
+            "delta": -1
+          }
+        }
+      ],
+      "else_blocks": []
+    },
+    {
+      "id": "blk_hp_zero",
+      "library_id": "math_library",
+      "action_id": "if_else",
+      "kind": "control",
+      "condition": {
+        "library_id": "math_library",
+        "action_id": "compare_variable",
+        "params": {
+          "variable": "血量",
+          "operator": "<",
+          "value": 1
+        }
+      },
+      "then_blocks": [
+        {
+          "id": "blk_stop",
+          "library_id": "system_control",
+          "action_id": "stop_program",
+          "kind": "action",
+          "params": {}
+        }
+      ],
+      "else_blocks": []
+    },
+    {
+      "id": "blk_score_timer",
+      "library_id": "score_timer",
+      "action_id": "update_score_and_timer",
+      "kind": "action",
+      "params": {}
+    }
+  ]
+}

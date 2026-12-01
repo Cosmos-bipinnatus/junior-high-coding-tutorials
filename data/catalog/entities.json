@@ -1,0 +1,62 @@
+{
+  "entities": [
+    {
+      "id": "player_a",
+      "name": "角色A",
+      "role": "player",
+      "shape": "circle",
+      "color": "#3B82F6",
+      "width": 44,
+      "height": 44,
+      "x": 120,
+      "y": 320,
+      "image_path": "",
+      "default_variables": [
+        {
+          "name": "移動步距",
+          "type": "number",
+          "value": 5,
+          "checked": true
+        },
+        {
+          "name": "跳躍高度",
+          "type": "number",
+          "value": 15,
+          "checked": true
+        },
+        {
+          "name": "血量",
+          "type": "number",
+          "value": 3,
+          "checked": true
+        },
+        {
+          "name": "是否執行中",
+          "type": "boolean",
+          "value": true,
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "obstacle_default",
+      "name": "障礙物",
+      "role": "obstacle",
+      "shape": "triangle",
+      "color": "#EF4444",
+      "width": 36,
+      "height": 42,
+      "x": 760,
+      "y": 322,
+      "image_path": "",
+      "default_variables": [
+        {
+          "name": "障礙物速度",
+          "type": "number",
+          "value": 6,
+          "checked": true
+        }
+      ]
+    }
+  ]
+}
